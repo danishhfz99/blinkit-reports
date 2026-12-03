@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savera on Blinkit — November 2026 Sales</title>
+<style>
+:root{--fg:#1f1e1c;--muted:#6b6862;--bg:#faf9f7;--panel:#fff;--line:#e6e3dd;--bar:#2f6fb3;--band:#d9a441;--grid:#ece9e3}
+@media (prefers-color-scheme:dark){:root{--fg:#ecebe8;--muted:#a3a09a;--bg:#1c1b19;--panel:#262523;--line:#3a3835;--bar:#6aa3e0;--band:#d9a441;--grid:#33312e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.sv{max-width:980px;margin:0 auto;padding:32px 20px 60px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:30px;margin:0 0 8px}
+.lede{font-size:19px;margin:0 0 24px;max-width:62ch}
+.sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:36px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.kl,.kn{font-size:13px;color:var(--muted)}
+.kv{font-family:Georgia,serif;font-size:28px;margin:4px 0;font-variant-numeric:tabular-nums}
+section{margin-bottom:36px}
+h2{font-size:18px;font-weight:600;margin:0 0 4px}
+.chart{position:relative}
+.chart svg{display:block;overflow:visible}
+.chart text{font-size:12px;fill:var(--muted)}
+.chart text.val{fill:var(--fg)}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.15);border-radius:8px;padding:6px 10px;font-size:12px;white-space:nowrap;z-index:2}
+.tip b{display:block}.tip span{display:block;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px}
+ol.acts{padding-left:1.3em;max-width:70ch}ol.acts li{margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--line)}
+.n{text-align:right}
+summary{cursor:pointer;font-weight:600}
+.foot{color:var(--muted);font-size:12px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="sv">
+<p class="sub"><a href="../../" style="color:inherit">← All Blinkit reports</a></p>
+<h1>Savera nose pin on Blinkit — November 2026</h1>
+<p class="lede" id="lede"></p>
+<div class="kpis" id="kpis"></div>
+
+<section>
+<h2>Orders each day: Dhanteras was the biggest day by far</h2>
+<p class="sub" id="dailySub"></p>
+<div class="chart" id="daily"></div>
+</section>
+
+<div class="two">
+<section>
+<h2>Cheaper days sold more (after Diwali)</h2>
+<p class="sub">Average orders a day at each selling price, 12–30 Nov. Festival days are left out so the festival does not flatter one price. ₹2,149 showed on only one day and is left out.</p>
+<div class="chart" id="price"></div>
+</section>
+<section>
+<h2>Sundays and Mondays sell best</h2>
+<p class="sub">Average orders a day for each weekday, leaving out the festival week (5–11 Nov).</p>
+<div class="chart" id="weekday"></div>
+</section>
+</div>
+
+<section>
+<h2>Where the orders came from</h2>
+<p class="sub" id="citySub"></p>
+<div class="chart" id="city"></div>
+</section>
+
+<section>
+<h2>What to do in December</h2>
+<ol class="acts">
+<li><b>Plan for every gifting moment, not just Diwali.</b> This product sells on occasions. Line up stock and ad money 5–7 days before each one: the wedding season (Dec–Feb), Christmas and New Year, Valentine's Day (14 Feb) and Women's Day (8 Mar).</li>
+<li><b>Test ₹1,499–₹1,649 as the normal price for two weeks.</b> Lower-price days sold more than twice as many pieces and brought more money a day. But this data shows what customers paid, not what Blinkit pays you. Check your payout after Blinkit's cut at ₹1,499 before you lock it in.</li>
+<li><b>Put ads and stock where buyers are.</b> Delhi NCR, Bengaluru and Hyderabad gave most orders. Never let these dark stores (Blinkit's local warehouses) run out.</li>
+<li><b>Spend more on ads Friday to Monday, less Tuesday and Wednesday.</b> Tuesdays and Wednesdays sold less than half of a Sunday.</li>
+<li><b>Add a second product.</b> Every order came from one nose pin. A second design or matching studs gives buyers a reason to come back, and protects you if this one listing slips in Blinkit's search.</li>
+</ol>
+</section>
+
+<details>
+<summary>Every day's numbers (table)</summary>
+<table><thead><tr><th>Day</th><th class="n">Orders</th><th class="n">Sales</th><th>Selling price(s)</th></tr></thead><tbody id="tbody"></tbody></table>
+</details>
+<p class="foot">Source: Blinkit sales export, 1–30 Nov 2026. This page holds daily and city totals only.</p>
+</div>
+
+<script>
+const D = {"n":144,"gross":255106,"tax":3715.24,"mrp":2489,"ncr":49,"fest":57,"post":79,"dhan":19,"cities":[["Bengaluru",32],["Delhi",20],["Hyderabad",19],["Gurgaon",14],["Ghaziabad",13],["Kolkata",12],["Chennai",5],["Jaipur",5],["Pune",4],["Ranchi",3],["Ahmedabad",2],["Patna",2],["Mohali",1],["Faridabad",1],["Visakhapatnam",1],["Jalandhar",1],["Jodhpur",1],["Raipur",1],["Bhopal",1],["Mysore",1],["Agra",1],["Haldwani",1],["Indore",1],["Dehradun",1],["Sonipat",1]],"daily":[{"date":"2026-11-01","orders":1,"sales":1990,"prices":"₹1,990"},{"date":"2026-11-02","orders":4,"sales":7960,"prices":"₹1,990"},{"date":"2026-11-03","orders":2,"sales":3980,"prices":"₹1,990"},{"date":"2026-11-04","orders":1,"sales":1990,"prices":"₹1,990"},{"date":"2026-11-05","orders":4,"sales":6796,"prices":"₹1,699"},{"date":"2026-11-06","orders":19,"sales":32281,"prices":"₹1,699"},{"date":"2026-11-07","orders":4,"sales":6796,"prices":"₹1,699"},{"date":"2026-11-08","orders":10,"sales":18340,"prices":"₹1,699 / ₹1,849"},{"date":"2026-11-09","orders":7,"sales":12943,"prices":"₹1,849"},{"date":"2026-11-10","orders":6,"sales":11094,"prices":"₹1,849"},{"date":"2026-11-11","orders":7,"sales":13225,"prices":"₹1,849 / ₹1,990"},{"date":"2026-11-12","orders":4,"sales":7960,"prices":"₹1,990"},{"date":"2026-11-13","orders":5,"sales":8927,"prices":"₹1,649 / ₹1,990"},{"date":"2026-11-14","orders":9,"sales":13491,"prices":"₹1,499"},{"date":"2026-11-15","orders":7,"sales":10493,"prices":"₹1,499"},{"date":"2026-11-16","orders":4,"sales":7469,"prices":"₹1,499 / ₹1,990"},{"date":"2026-11-17","orders":1,"sales":1990,"prices":"₹1,990"},{"date":"2026-11-18","orders":4,"sales":7960,"prices":"₹1,990"},{"date":"2026-11-19","orders":3,"sales":5970,"prices":"₹1,990"},{"date":"2026-11-20","orders":4,"sales":7360,"prices":"₹1,790 / ₹1,990"},{"date":"2026-11-21","orders":2,"sales":3580,"prices":"₹1,790"},{"date":"2026-11-22","orders":7,"sales":12530,"prices":"₹1,790"},{"date":"2026-11-23","orders":6,"sales":10740,"prices":"₹1,790"},{"date":"2026-11-24","orders":2,"sales":3580,"prices":"₹1,790"},{"date":"2026-11-25","orders":1,"sales":1790,"prices":"₹1,790"},{"date":"2026-11-26","orders":3,"sales":5188,"prices":"₹1,699 / ₹1,790"},{"date":"2026-11-27","orders":3,"sales":5097,"prices":"₹1,699"},{"date":"2026-11-28","orders":2,"sales":3798,"prices":"₹1,649 / ₹2,149"},{"date":"2026-11-29","orders":6,"sales":9894,"prices":"₹1,649"},{"date":"2026-11-30","orders":6,"sales":9894,"prices":"₹1,649"}],"priceRows":[{"price":1499,"orders":17,"days":3,"per_day":5.666666666666667,"sales_per_day":8494.3333333333339},{"price":1649,"orders":16,"days":4,"per_day":4,"sales_per_day":6596},{"price":1699,"orders":5,"days":2,"per_day":2.5,"sales_per_day":4247.5},{"price":1790,"orders":22,"days":7,"per_day":3.1428571428571428,"sales_per_day":5625.7142857142853},{"price":1990,"orders":18,"days":7,"per_day":2.5714285714285716,"sales_per_day":5117.1428571428569}],"weekdays":[{"weekday":"Monday","orders":20,"days":4,"per_day":5},{"weekday":"Tuesday","orders":5,"days":3,"per_day":1.6666666666666667},{"weekday":"Wednesday","orders":6,"days":3,"per_day":2},{"weekday":"Thursday","orders":10,"days":3,"per_day":3.3333333333333335},{"weekday":"Friday","orders":12,"days":3,"per_day":4},{"weekday":"Saturday","orders":13,"days":3,"per_day":4.333333333333333},{"weekday":"Sunday","orders":21,"days":4,"per_day":5.25}]};
+(function () {
+  const IN = new Intl.NumberFormat('en-IN', {maximumFractionDigits: 0});
+  const inr = v => '₹' + IN.format(v), lakh = v => '₹' + (v / 1e5).toFixed(2) + ' lakh', pct = v => Math.round(v * 100) + '%';
+  const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
+  const DAYS = Array.from({length: 30}, (_, i) => '2026-11-' + String(i + 1).padStart(2, '0'));
+  const wk = d => (new Date(d + 'T00:00:00Z').getUTCDay() + 6) % 7;
+  const dayName = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-IN', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
+  const inFest = d => d >= '2026-11-05' && d <= '2026-11-11';
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent, text) => { const e = document.createElementNS(svgNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; };
+  const el = (tag, cls, text, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; };
+
+  // --- facts
+  const {n, gross, tax, mrp, ncr, fest, post, dhan, cities, priceRows, daily, weekdays} = D, asp = gross / n;
+  const per = p => (priceRows.find(r => r.price === p) || {per_day: 0}).per_day;
+
+  document.getElementById('lede').textContent = `You sold ${n} nose pins for ${lakh(gross)} in November. ${pct(fest / n)} of them came in the single week of Dhanteras and Diwali. After Diwali, days priced at ₹1,499 sold ${per(1499).toFixed(1)} a day, against ${per(1990).toFixed(1)} a day at ₹1,990.`;
+  const kp = document.getElementById('kpis');
+  [['Orders, 1–30 Nov', String(n), 'All delivered, 1 piece each, one product'],
+   ['Sales (what customers paid)', lakh(gross), lakh(gross - tax) + ' before 3% GST'],
+   ['Average selling price', inr(asp), pct(1 - asp / mrp) + ' below the MRP of ' + inr(mrp)],
+   ['Cities that ordered', String(cities.length), 'Delhi NCR alone: ' + pct(ncr / n) + ' of orders']
+  ].forEach(([l, v, s]) => { const c = el('div', 'card', null, kp); el('div', 'kl', l, c); el('div', 'kv', v, c); el('div', 'kn', s, c); });
+  document.getElementById('dailySub').textContent = `Dhanteras (6 Nov) brought ${dhan} orders in one day. The festival week averaged ${(fest / 7).toFixed(1)} orders a day; the rest of the month after it averaged ${(post / 19).toFixed(1)}. Point at a bar to see that day's price.`;
+  document.getElementById('citySub').textContent = `${cities[0][0]} is the top single city with ${cities[0][1]} orders, but Delhi NCR together (Delhi, Gurgaon, Ghaziabad, Faridabad, Sonipat) gave ${ncr}.`;
+
+  // --- daily rows
+  const tb = document.getElementById('tbody');
+  daily.forEach(r => { const tr = el('tr', null, null, tb); [dayName(r.date), r.orders, inr(r.sales), r.prices].forEach((v, i) => el('td', i === 1 || i === 2 ? 'n' : null, String(v), tr)); });
+
+  const cityRows = cities.slice(0, 8).map(([c, k]) => ({city: c, orders: k}));
+  const rest = cities.slice(8); if (rest.length) cityRows.push({city: `Other cities (${rest.length})`, orders: sum(rest, r => r[1])});
+
+  // --- tooltip
+  function tip(box) { const t = el('div', 'tip', null, box); t.hidden = true; return {
+    show(ev, lines) { t.replaceChildren(); lines.forEach((s, i) => el(i ? 'span' : 'b', null, s, t)); t.hidden = false;
+      const r = box.getBoundingClientRect(); const px = ev.clientX - r.left, py = ev.clientY - r.top; let left = px + 14;
+      if (left + t.offsetWidth > box.clientWidth) left = Math.max(0, px - t.offsetWidth - 14); t.style.left = left + 'px'; t.style.top = Math.max(0, py - 12) + 'px'; },
+    hide() { t.hidden = true; } }; }
+
+  function hbar(id, rows, o) {
+    const box = document.getElementById(id); box.replaceChildren();
+    const W = Math.max(260, box.clientWidth), rh = 32, bh = 18, H = rows.length * rh;
+    const svg = mk('svg', {width: W, height: H, role: 'img', 'aria-label': o.aria}, box);
+    const meas = (s, cls) => { const t = mk('text', cls ? {class: cls} : {}, svg, s); const w = t.getComputedTextLength(); t.remove(); return w; };
+    const lw = Math.max(...rows.map(r => meas(o.label(r)))), vw = Math.max(...rows.map(r => meas(o.val(r), 'val')));
+    const x0 = lw + 12, span = Math.max(20, W - vw - 10 - x0), max = Math.max(...rows.map(o.value)) || 1;
+    const tt = tip(box);
+    rows.forEach((r, i) => {
+      const g = mk('g', {transform: `translate(0,${i * rh})`}, svg);
+      mk('text', {x: 0, y: rh / 2, dy: '0.35em'}, g, o.label(r));
+      const w = Math.max(2, o.value(r) / max * span), y = (rh - bh) / 2, rr = Math.min(4, w);
+      mk('path', {d: `M${x0},${y}H${x0 + w - rr}Q${x0 + w},${y} ${x0 + w},${y + rr}V${y + bh - rr}Q${x0 + w},${y + bh} ${x0 + w - rr},${y + bh}H${x0}Z`, fill: 'var(--bar)'}, g);
+      mk('text', {class: 'val', x: x0 + w + 6, y: rh / 2, dy: '0.35em'}, g, o.val(r));
+      const hit = mk('rect', {width: W, height: rh, fill: 'transparent'}, g);
+      hit.addEventListener('pointermove', ev => tt.show(ev, o.tip(r))); hit.addEventListener('pointerleave', tt.hide);
+    });
+  }
+
+  function dailyChart() {
+    const box = document.getElementById('daily'); box.replaceChildren();
+    const W = Math.max(280, box.clientWidth), H = 260, m = {t: 30, r: 6, b: 24, l: 28};
+    const peak = daily.reduce((a, b) => b.orders > a.orders ? b : a);
+    const svg = mk('svg', {width: W, height: H, role: 'img', 'aria-label': `Bar chart of orders per day in November 2026. Highest: ${dayName(peak.date)} with ${peak.orders} orders.`}, box);
+    const step = (W - m.l - m.r) / daily.length, bw = step * 0.8;
+    const ymax = Math.ceil(peak.orders / 5) * 5, y = v => H - m.b - v / ymax * (H - m.b - m.t), xa = i => m.l + i * step + step * 0.1;
+    mk('rect', {x: m.l + 4 * step, y: 4, width: 7 * step, height: H - m.b - 4, fill: 'var(--band)', opacity: 0.15, rx: 4}, svg);
+    mk('text', {x: m.l + 4 * step + 4, y: 16}, svg, 'Dhanteras → Diwali week');
+    for (let v = 0; v <= ymax; v += 5) { mk('line', {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v ? 'var(--grid)' : 'var(--muted)'}, svg); mk('text', {x: m.l - 6, y: y(v), dy: '0.35em', 'text-anchor': 'end'}, svg, v); }
+    const tt = tip(box);
+    daily.forEach((r, i) => {
+      if (r.orders) { const top = y(r.orders), base = y(0), rr = Math.min(4, bw / 2, base - top), x = xa(i);
+        mk('path', {d: `M${x},${base}V${top + rr}Q${x},${top} ${x + rr},${top}H${x + bw - rr}Q${x + bw},${top} ${x + bw},${top + rr}V${base}Z`, fill: 'var(--bar)'}, svg); }
+      if (i === 0 || (i + 1) % 5 === 0) mk('text', {x: xa(i) + bw / 2, y: H - 6, 'text-anchor': 'middle'}, svg, i === 0 ? '1 Nov' : String(i + 1));
+      const hit = mk('rect', {x: m.l + i * step, y: 0, width: step, height: H, fill: 'transparent'}, svg);
+      hit.addEventListener('pointermove', ev => tt.show(ev, [dayName(r.date), `${r.orders} order${r.orders === 1 ? '' : 's'} · ${inr(r.sales)}`, r.orders ? 'Price: ' + r.prices : 'No orders']));
+      hit.addEventListener('pointerleave', tt.hide);
+    });
+    const pi = daily.indexOf(peak); mk('text', {class: 'val', x: xa(pi) + bw / 2, y: y(peak.orders) - 6, 'text-anchor': 'middle'}, svg, peak.orders);
+  }
+
+  function drawAll() {
+    dailyChart();
+    hbar('price', priceRows, {aria: 'Average orders a day at each selling price after Diwali.', label: r => inr(r.price), value: r => r.per_day, val: r => r.per_day.toFixed(1) + ' a day',
+      tip: r => [inr(r.price), `${r.orders} orders over ${r.days} days`, `${r.per_day.toFixed(1)} orders a day`, `${inr(r.sales_per_day)} sales a day`]});
+    hbar('weekday', weekdays, {aria: 'Average orders a day by weekday, outside festival week.', label: r => r.weekday.slice(0, 3), value: r => r.per_day, val: r => r.per_day.toFixed(1),
+      tip: r => [r.weekday, `${r.orders} orders over ${r.days} ${r.weekday}s`, `${r.per_day.toFixed(1)} orders a day`]});
+    hbar('city', cityRows, {aria: 'Orders by customer city.', label: r => r.city, value: r => r.orders, val: r => `${r.orders} · ${pct(r.orders / n)}`,
+      tip: r => [r.city, `${r.orders} orders`, `${pct(r.orders / n)} of all orders`]});
+  }
+  drawAll();
+  let to; window.addEventListener('resize', () => { clearTimeout(to); to = setTimeout(drawAll, 150); });
+})();
+</script>
+</body>
+</html>
