@@ -91,19 +91,65 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 50px;border-top:1px soli
 
 .hit{cursor:pointer}
 .dim{opacity:.35;transition:opacity .15s}
+/* stats + forecast */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;position:relative;overflow:hidden}
+.stat:after{content:'';position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),transparent)}
+.stat .l{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font-family:var(--serif);font-weight:650;font-variation-settings:"SOFT" 100;font-size:30px;line-height:1.15;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.stat .s{font-size:13px;color:var(--muted)}
+.note{font-size:13.5px;color:#4A3D2C;background:#F3EEE2;border-radius:10px;padding:10px 12px;margin:14px 0 0}
+.note b{color:var(--ink)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 26px;align-items:end;margin-bottom:20px}
+.controls label{display:block;font-size:13px;color:var(--muted)}
+.controls label b{float:right;color:var(--ink);font-weight:600;font-size:14px}
+.controls input[type=range]{width:100%;margin-top:10px;accent-color:#B8893A;height:22px}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.presets button{font:inherit;font-size:14px;border:1px solid var(--line);background:#F3EEE2;color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;transition:all .2s}
+.presets button:hover{border-color:var(--gold)}
+.presets button.on{background:var(--esp);color:var(--beige);border-color:var(--esp)}
+.fc-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
+.fc{background:var(--esp);color:var(--beige);border-radius:16px;padding:16px 18px}
+.fc .l{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.fc .v{font-family:var(--serif);font-weight:650;font-variation-settings:"SOFT" 100;font-size:30px;color:#F3EEDF;margin:6px 0 2px;font-variant-numeric:tabular-nums;transition:color .3s}
+.fc .s{font-size:13px;opacity:.75}
+.fc.flash .v{color:var(--gold)}
+.assume{font-size:14px;color:#4A3D2C;margin-top:14px}
+.assume summary{font-family:var(--serif);font-size:16px}
+.assume li{margin:6px 0}
+
+@media print{.js .sec,.js .sec .card,.js .sec .stat,.js .sec .act,.js .sec .fc,.js .sec .callout{opacity:1!important;transform:none!important}}
+/* motion */
 @media (prefers-reduced-motion:no-preference){
-  .anim .gy{transform-box:fill-box;transform-origin:bottom;animation:gy .9s cubic-bezier(.2,.75,.2,1) both}
-  .anim .gx{transform-box:fill-box;transform-origin:left;animation:gx .9s cubic-bezier(.2,.75,.2,1) both}
-  .anim .fade{animation:fd .8s ease both}
-  .anim .pop{transform-box:fill-box;transform-origin:center;animation:pp .7s cubic-bezier(.2,.75,.2,1) both}
+  .js .sec{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.75,.2,1)}
+  .js .sec.in{opacity:1;transform:none}
+  .js .sec .card,.js .sec .stat,.js .sec .act,.js .sec .fc,.js .sec .callout{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.75,.2,1)}
+  .js .sec.in .card,.js .sec.in .stat,.js .sec.in .act,.js .sec.in .fc,.js .sec.in .callout{opacity:1;transform:none}
+  .js .sec.in .stat:nth-child(2),.js .sec.in .act:nth-child(2),.js .sec.in .fc:nth-child(2){transition-delay:.08s}
+  .js .sec.in .stat:nth-child(3),.js .sec.in .act:nth-child(3),.js .sec.in .fc:nth-child(3){transition-delay:.16s}
+  .js .sec.in .stat:nth-child(4),.js .sec.in .act:nth-child(4),.js .sec.in .fc:nth-child(4){transition-delay:.24s}
+  .js .sec.in .stat:nth-child(5),.js .sec.in .act:nth-child(5),.js .sec.in .fc:nth-child(5){transition-delay:.32s}
+  .js .sec.in .stat:nth-child(6){transition-delay:.4s}
+  .js .sec.in .grid2>.card:nth-child(2){transition-delay:.15s}
+  .in:not(.done) .gy{transform-box:fill-box;transform-origin:bottom;animation:gy 1s cubic-bezier(.2,.75,.2,1) both}
+  .in:not(.done) .gx{transform-box:fill-box;transform-origin:left;animation:gx 1s cubic-bezier(.2,.75,.2,1) both}
+  .in:not(.done) .fade{animation:fd 1s ease .3s both}
+  .in:not(.done) .pop{transform-box:fill-box;transform-origin:center;animation:pp .8s cubic-bezier(.2,.75,.2,1) both}
+  .in:not(.done) .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.8s cubic-bezier(.4,0,.2,1) .2s forwards}
+  .hero h1 em{background:linear-gradient(100deg,#B8893A 20%,#F0D9A6 40%,#B8893A 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+  .hero:after{animation:fl 14s ease-in-out infinite}
+  .presets button.on{animation:pp .35s ease}
   @keyframes gy{from{transform:scaleY(0)}}
   @keyframes gx{from{transform:scaleX(0)}}
   @keyframes fd{from{opacity:0}}
   @keyframes pp{from{transform:scale(.6);opacity:0}}
+  @keyframes dr{to{stroke-dashoffset:0}}
+  @keyframes sh{from{background-position:100% 0}to{background-position:-150% 0}}
+  @keyframes fl{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,30px) scale(1.08)}}
 }
 </style>
 </head>
-<body class="anim">
+<body>
 <header class="hero">
   <div class="wrap">
     <a class="back" href="../../">← All Blinkit reports</a>
@@ -208,8 +254,65 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 50px;border-top:1px soli
     </div>
   </section>
 
+  <section class="sec" id="stats">
+    <div class="sec-h"><span class="num">05</span><h2>The numbers behind the numbers</h2></div>
+    <p class="sub">Simple statistics on November's 30 days: what a normal day looks like, how much days swing, and how much the festival and the price moved sales.</p>
+    <div class="stats" id="statTiles"></div>
+    <div class="grid2" style="margin-top:20px">
+      <div class="card">
+        <h3>What a normal day looks like</h3>
+        <p class="cap">How many days (12–30 Nov) had 0, 1, 2… orders. Gold dots show the probability model that best fits these days.</p>
+        <div class="chart" id="hist"></div>
+        <div class="legend"><span><i style="background:var(--bar)"></i>Actual days</span><span><i style="background:var(--gold);border-radius:50%"></i>Model's chance</span></div>
+        <p class="note" id="probNote"></p>
+      </div>
+      <div class="card">
+        <h3>How strongly price drives demand</h3>
+        <p class="cap">Each dot is one selling price after Diwali. The curve is the best-fit line through them.</p>
+        <div class="chart" id="elastic"></div>
+        <p class="note" id="elasticNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="forecast">
+    <div class="sec-h"><span class="num">06</span><h2>December forecast</h2></div>
+    <p class="sub">A simulator built on November's numbers. It plays out December 5,000 times with normal day-to-day ups and downs, then shows the likely range. Pick a plan, or move the sliders to test your own.</p>
+    <div class="card controls">
+      <div><div class="cap" style="margin:0 0 8px;color:var(--muted);font-size:13px">Plan</div>
+        <div class="presets" id="presets"><button type="button" data-p="cautious">Cautious</button><button type="button" data-p="likely">Likely</button><button type="button" data-p="ambitious">Ambitious</button></div></div>
+      <label>Selling price <b id="vPrice"></b><input type="range" id="inPrice" min="1499" max="1990" step="10"></label>
+      <label>Christmas–New Year boost (24–31 Dec) <b id="vBoost"></b><input type="range" id="inBoost" min="0" max="100" step="5"></label>
+      <label>Extra lift all month (ads, weddings) <b id="vLift"></b><input type="range" id="inLift" min="0" max="50" step="5"></label>
+    </div>
+    <div class="fc-tiles" id="fcTiles"></div>
+    <div class="card">
+      <h3>December, day by day</h3>
+      <p class="cap">The line is the most likely number of orders each day. The shaded band is where 8 out of 10 simulated Decembers landed.</p>
+      <div class="chart" id="fcDaily"></div>
+      <div class="legend"><span><i style="background:#221302;height:3px;vertical-align:3px"></i>Most likely</span><span><i style="background:#E3D3B0"></i>Likely range (80%)</span><span><i style="background:#B8893A;opacity:.25"></i>Christmas–New Year</span></div>
+    </div>
+    <div class="grid2" style="margin-top:20px">
+      <div class="card">
+        <h3>All 5,000 simulated Decembers</h3>
+        <p class="cap">How many total orders each simulated December ended with. Gold bars beat November.</p>
+        <div class="chart" id="fcDist"></div>
+      </div>
+      <div class="card">
+        <h3>December vs November, running total</h3>
+        <p class="cap">Orders adding up through the month: November's actual path against December's likely path and range.</p>
+        <div class="chart" id="fcCum"></div>
+        <div class="legend"><span><i style="background:#9A7F55;height:3px;vertical-align:3px"></i>November actual</span><span><i style="background:#221302;height:3px;vertical-align:3px"></i>December likely</span></div>
+      </div>
+    </div>
+    <details class="assume">
+      <summary>How the forecast works (assumptions)</summary>
+      <ul id="assumeList"></ul>
+    </details>
+  </section>
+
   <section class="sec">
-    <div class="sec-h"><span class="num">05</span><h2>What to do in December</h2></div>
+    <div class="sec-h"><span class="num">07</span><h2>What to do in December</h2></div>
     <p class="sub">Five moves based on what November showed.</p>
     <div class="acts">
       <div class="act"><h4>Plan for every gifting moment</h4><p>This product sells on occasions. Line up stock and ad money 5–7 days before the wedding season, New Year, Valentine's Day (14 Feb) and Women's Day (8 Mar).</p></div>
@@ -336,7 +439,7 @@ const D = {"n":144,"gross":255106,"tax":3715.24,"mrp":2489,"ncr":49,"fest":57,"p
     mk('rect', {x: x(4), y: m.t, width: x(10) - x(4), height: H - m.b - m.t, fill: GOLD, opacity: .12}, svg);
     const line = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i)},${y(p.v)}`).join('');
     mk('path', {class: 'fade', d: line + `L${x(pts.length - 1)},${y(0)}L${x(0)},${y(0)}Z`, fill: '#D4CDB9', opacity: .55}, svg);
-    mk('path', {class: 'fade', d: line, fill: 'none', stroke: '#221302', 'stroke-width': 2, 'stroke-linejoin': 'round'}, svg);
+    mk('path', {class: 'draw', pathLength: 1, d: line, fill: 'none', stroke: '#221302', 'stroke-width': 2, 'stroke-linejoin': 'round'}, svg);
     [0, 9, 19, 29].forEach(i => mk('text', {x: x(i), y: H - 6, 'text-anchor': i ? 'middle' : 'start'}, svg, i ? String(i + 1) : '1 Nov'));
     mk('circle', {cx: x(pts.length - 1), cy: y(run), r: 5, fill: GOLD, stroke: '#FBF9F4', 'stroke-width': 2}, svg);
     mk('text', {class: 'v', x: x(pts.length - 1) - 8, y: y(run) - 10, 'text-anchor': 'end'}, svg, lakh(run));
@@ -483,7 +586,212 @@ const D = {"n":144,"gross":255106,"tax":3715.24,"mrp":2489,"ncr":49,"fest":57,"p
     });
   }
 
+  // ================= STATISTICS =================
+  const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+  const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  const sdev = a => { const m = mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1)); };
+  const allC = daily.map(r => r.orders);
+  const normalC = daily.filter(r => !isFest(r.date)).map(r => r.orders);
+  const postC = daily.filter(r => r.date > '2026-11-11').map(r => r.orders);
+  const muPost = mean(postC), varPost = sdev(postC) ** 2;
+  const kNB = varPost > muPost ? muPost * muPost / (varPost - muPost) : 1e6;   // negative binomial "spread" fitted to post-Diwali days
+  const lgamma = x => { const c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+    if (x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - lgamma(1 - x);
+    x -= 1; let a = c[0]; const t = x + 7.5; for (let i = 1; i < 9; i++) a += c[i] / (x + i); return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a); };
+  const nbPmf = (y, mu, k) => Math.exp(lgamma(y + k) - lgamma(k) - lgamma(y + 1) + k * Math.log(k / (k + mu)) + y * Math.log(mu / (k + mu)));
+  const nbAtLeast = (y, mu, k) => 1 - Array.from({length: y}, (_, i) => nbPmf(i, mu, k)).reduce((s, x) => s + x, 0);
+  // price elasticity: log-log least squares over post-Diwali price points
+  const lx = priceRows.map(r => Math.log(r.price)), ly = priceRows.map(r => Math.log(r.per_day)), mx = mean(lx), my = mean(ly);
+  const elast = lx.reduce((s, x, i) => s + (x - mx) * (ly[i] - my), 0) / lx.reduce((s, x) => s + (x - mx) ** 2, 0);
+  const icpt = my - elast * mx;
+  const r2 = 1 - lx.reduce((s, x, i) => s + (ly[i] - (icpt + elast * x)) ** 2, 0) / ly.reduce((s, y) => s + (y - my) ** 2, 0);
+  const festLift = (fest / 7) / mean(normalC);
+  const postSales = sum(daily.filter(r => r.date > '2026-11-11'), r => r.sales), pRef = postSales / post;
+
+  function countUp(node, to, f, dur) {
+    if (reduce) { node.textContent = f(to); return; }
+    node.textContent = f(0); node._count = () => { const t0 = performance.now(); const st = t => { const p = Math.min(1, (t - t0) / (dur || 1300)), e = 1 - Math.pow(1 - p, 3); node.textContent = f(p < 1 ? to * e : to); if (p < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); };
+    node.setAttribute('data-count', '');
+  }
+  const d1 = v => v.toFixed(1);
+  [
+    {l: 'Average a day', to: mean(allC), f: d1, s: `Median day: ${median(allC)} orders`},
+    {l: 'Normal-day average', to: mean(normalC), f: d1, s: 'Leaving out festival week'},
+    {l: 'Day-to-day swing', to: sdev(normalC), f: v => '±' + v.toFixed(1), s: `Normal days vary ${pct(sdev(normalC) / mean(normalC))} around the average`},
+    {l: 'Festival lift', to: festLift, f: v => v.toFixed(1) + '×', s: 'Festival week vs a normal day'},
+    {l: 'Price sensitivity', to: Math.abs(elast), f: v => '−' + v.toFixed(1), s: `1% lower price ≈ ${Math.abs(elast).toFixed(1)}% more orders`},
+    {l: 'Chance of a 5+ day', to: nbAtLeast(5, muPost, kNB), f: pct, s: 'On a normal post-Diwali day'}
+  ].forEach(k => { const c = el('div', 'stat', null, $('statTiles')); el('div', 'l', k.l, c); const v = el('div', 'v', null, c); el('div', 's', k.s, c); countUp(v, k.to, k.f); });
+
+  const pn = $('probNote');
+  [['On a normal post-Diwali day the model gives a '], [pct(nbPmf(0, muPost, kNB)), 1], [' chance of zero orders, '], [pct(nbAtLeast(5, muPost, kNB)), 1], [' of 5 or more, and '],
+   [pct(nbAtLeast(10, muPost, kNB)), 1], [' of 10 or more. So a 19-order day like Dhanteras is close to impossible without a festival.']]
+    .forEach(([t, b]) => b ? el('b', null, t, pn) : pn.appendChild(document.createTextNode(t)));
+  const en = $('elasticNote');
+  [['Every 1% cut in price brought about '], [Math.abs(elast).toFixed(1) + '% more orders', 1], ['. Because that is above 1, a lower price also brought '], ['more money', 1],
+   [`. The line explains ${pct(r2)} of the ups and downs, but it rests on only ${priceRows.length} price points, so treat it as a strong hint, not proof.`]]
+    .forEach(([t, b]) => b ? el('b', null, t, en) : en.appendChild(document.createTextNode(t)));
+
+  function histChart() {
+    const box = $('hist'); box.replaceChildren();
+    const maxY = Math.max(...postC, 10), bins = Array.from({length: maxY + 1}, (_, y) => ({y, days: postC.filter(c => c === y).length, p: nbPmf(y, muPost, kNB) * postC.length}));
+    const W = Math.max(280, box.clientWidth), H = 220, m = {t: 14, r: 6, b: 30, l: 28};
+    const top = Math.ceil(Math.max(...bins.map(b => Math.max(b.days, b.p)))) + 1;
+    const svg = mk('svg', {width: W, height: H, role: 'img', 'aria-label': 'Histogram of orders per day after Diwali with fitted probability model.'}, box);
+    const step = (W - m.l - m.r) / bins.length, bw = step * .7, y = v => H - m.b - v / top * (H - m.b - m.t);
+    for (let v = 0; v <= top; v += 1) if (v % 2 === 0) { mk('line', {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v ? GRID : '#BFB59F'}, svg); mk('text', {x: m.l - 8, y: y(v), dy: '.35em', 'text-anchor': 'end'}, svg, v); }
+    bins.forEach((b, i) => {
+      const x = m.l + i * step + (step - bw) / 2;
+      if (b.days) mk('rect', {class: 'gy', style: `animation-delay:${i * 50}ms`, x, y: y(b.days), width: bw, height: y(0) - y(b.days), rx: 4, fill: BAR}, svg);
+      mk('text', {x: x + bw / 2, y: H - 12, 'text-anchor': 'middle'}, svg, b.y);
+    });
+    mk('path', {class: 'draw', pathLength: 1, d: bins.map((b, i) => `${i ? 'L' : 'M'}${m.l + i * step + step / 2},${y(b.p)}`).join(''), fill: 'none', stroke: GOLD, 'stroke-width': 2, 'stroke-dasharray': '0'}, svg);
+    bins.forEach((b, i) => mk('circle', {class: 'pop', style: `animation-delay:${300 + i * 50}ms`, cx: m.l + i * step + step / 2, cy: y(b.p), r: 4.5, fill: GOLD, stroke: '#FBF9F4', 'stroke-width': 1.5}, svg));
+    mk('text', {x: W - m.r, y: H - 0, 'text-anchor': 'end', style: 'font-size:11px'}, svg, 'orders in a day →');
+    bins.forEach((b, i) => { const h = mk('rect', {class: 'hit', x: m.l + i * step, y: 0, width: step, height: H - m.b + 4, fill: 'transparent'}, svg);
+      hover(h, [`${b.y} order${b.y === 1 ? '' : 's'} in a day`, `Happened on ${b.days} of ${postC.length} days`, `Model chance: ${(nbPmf(b.y, muPost, kNB) * 100).toFixed(1)}%`]); });
+  }
+
+  function elasticChart() {
+    const box = $('elastic'); box.replaceChildren();
+    const W = Math.max(280, box.clientWidth), H = 240, m = {t: 16, r: 16, b: 34, l: 34};
+    const p0 = 1450, p1 = 2050, q1 = Math.ceil(Math.max(...priceRows.map(r => r.per_day)) + 1);
+    const x = p => m.l + (p - p0) / (p1 - p0) * (W - m.l - m.r), y = q => H - m.b - q / q1 * (H - m.b - m.t);
+    const svg = mk('svg', {width: W, height: H, role: 'img', 'aria-label': `Scatter of orders a day against price, with a fitted curve. Price sensitivity ${elast.toFixed(1)}.`}, box);
+    for (let q = 0; q <= q1; q += 2) { mk('line', {x1: m.l, x2: W - m.r, y1: y(q), y2: y(q), stroke: q ? GRID : '#BFB59F'}, svg); mk('text', {x: m.l - 8, y: y(q), dy: '.35em', 'text-anchor': 'end'}, svg, q); }
+    [1500, 1700, 1900].forEach(p => mk('text', {x: x(p), y: H - 14, 'text-anchor': 'middle'}, svg, inr(p)));
+    mk('text', {x: m.l, y: 8, style: 'font-size:11px'}, svg, 'orders a day');
+    const curve = []; for (let p = 1480; p <= 2010; p += 10) curve.push(`${curve.length ? 'L' : 'M'}${x(p)},${y(Math.exp(icpt + elast * Math.log(p)))}`);
+    mk('path', {class: 'draw', pathLength: 1, d: curve.join(''), fill: 'none', stroke: GOLD, 'stroke-width': 2.5, 'stroke-linecap': 'round'}, svg);
+    priceRows.forEach((r, i) => {
+      const c = mk('circle', {class: 'pop hit', style: `animation-delay:${200 + i * 120}ms`, cx: x(r.price), cy: y(r.per_day), r: 5 + r.days * 1.2, fill: '#221302', 'fill-opacity': .85, stroke: '#FBF9F4', 'stroke-width': 2}, svg);
+      hover(c, [inr(r.price), `${r.per_day.toFixed(1)} orders a day over ${r.days} days`, `Curve expects ${Math.exp(icpt + elast * Math.log(r.price)).toFixed(1)}`]);
+    });
+  }
+
+  // ================= FORECAST =================
+  const WK = weekdays.map(w => w.per_day), wkMean = mean(WK), wkMult = WK.map(v => 1 + 0.5 * (v / wkMean - 1)); // weekday pattern, softened by half
+  const DEC = Array.from({length: 31}, (_, i) => { const d = `2026-12-${String(i + 1).padStart(2, '0')}`; return {date: d, day: i + 1, wk: (new Date(d + 'T00:00:00Z').getUTCDay() + 6) % 7}; });
+  const PRESETS = {cautious: {price: 1990, boost: 0, lift: 0}, likely: {price: 1790, boost: 30, lift: 0}, ambitious: {price: 1499, boost: 60, lift: 15}};
+  const state = {...PRESETS.likely, preset: 'likely'};
+  const S = 5000;
+  let seed = 1;
+  const rng = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const randn = () => { let u = 0; while (!u) u = rng(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rng()); };
+  const rgamma = k => { const d = k - 1 / 3, c = 1 / Math.sqrt(9 * d); for (;;) { let x, v; do { x = randn(); v = 1 + c * x; } while (v <= 0); v = v * v * v; const u = rng(); if (u < 1 - 0.0331 * x ** 4 || Math.log(u) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v; } };
+  const rpois = l => { if (l > 30) return Math.max(0, Math.round(l + Math.sqrt(l) * randn())); const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= rng(); } while (p > L); return k - 1; };
+  const q = (sorted, p) => sorted[Math.min(sorted.length - 1, Math.max(0, Math.round(p * (sorted.length - 1))))];
+  let FC = null;
+  function simulate() {
+    seed = 20261201;
+    const pm = Math.min(2.5, Math.max(0.4, Math.pow(state.price / pRef, elast)));
+    const rate = DEC.map(d => muPost * pm * wkMult[d.wk] * (1 + state.lift / 100) * (d.day >= 24 ? 1 + state.boost / 100 : 1));
+    const perDay = DEC.map(() => new Int16Array(S)), totals = new Int32Array(S); let ten = 0;
+    for (let s = 0; s < S; s++) { let tot = 0, hit = false;
+      for (let i = 0; i < 31; i++) { const lam = kNB > 1000 ? rate[i] : rate[i] * rgamma(kNB) / kNB; const y = rpois(lam); perDay[i][s] = y; tot += y; if (y >= 10) hit = true; }
+      totals[s] = tot; if (hit) ten++; }
+    const tSorted = Array.from(totals).sort((a, b) => a - b);
+    const days = perDay.map(a => { const s = Array.from(a).sort((x, y) => x - y); return {p10: q(s, .1), p50: q(s, .5), p90: q(s, .9), mean: mean(s)}; });
+    // cumulative bands
+    const cum = []; const run = new Int32Array(S);
+    for (let i = 0; i < 31; i++) { for (let s = 0; s < S; s++) run[s] += perDay[i][s]; const s2 = Array.from(run).sort((a, b) => a - b); cum.push({p10: q(s2, .1), p50: q(s2, .5), p90: q(s2, .9)}); }
+    FC = {rate, pm, days, cum, totals: tSorted, p10: q(tSorted, .1), p50: q(tSorted, .5), p90: q(tSorted, .9),
+      beatN: tSorted.filter(t => t > n).length / S, beatSales: tSorted.filter(t => t * state.price > gross).length / S, ten: ten / S};
+  }
+
+  const fcFields = [
+    {l: 'Most likely orders', v: () => IN.format(FC.p50), s: () => `November: ${n}`},
+    {l: '80% likely range', v: () => `${FC.p10}–${FC.p90}`, s: () => 'orders in December'},
+    {l: 'Likely sales', v: () => lakh(FC.p50 * state.price), s: () => `at ${inr(state.price)} · Nov ${lakh(gross)}`},
+    {l: 'Chance of beating Nov orders', v: () => pct(FC.beatN), s: () => `more than ${n} orders`},
+    {l: 'Chance of a 10+ order day', v: () => pct(FC.ten), s: () => 'at least once in December'}
+  ];
+  const fcNodes = fcFields.map(f => { const c = el('div', 'fc', null, $('fcTiles')); el('div', 'l', f.l, c); const v = el('div', 'v', null, c); const s = el('div', 's', null, c); return {c, v, s}; });
+  function fcTiles(flash) { fcFields.forEach((f, i) => { const nd = fcNodes[i]; nd.v.textContent = f.v(); nd.s.textContent = f.s(); if (flash && !reduce) { nd.c.classList.remove('flash'); void nd.c.offsetWidth; nd.c.classList.add('flash'); setTimeout(() => nd.c.classList.remove('flash'), 500); } }); }
+
+  function fcDaily() {
+    const box = $('fcDaily'); box.replaceChildren();
+    const W = Math.max(300, box.clientWidth), H = 260, m = {t: 20, r: 8, b: 26, l: 28};
+    const top = Math.max(10, Math.ceil(Math.max(...FC.days.map(d => d.p90)) / 5) * 5);
+    const x = i => m.l + (i + .5) / 31 * (W - m.l - m.r), y = v => H - m.b - v / top * (H - m.b - m.t);
+    const svg = mk('svg', {width: W, height: H, role: 'img', 'aria-label': `Forecast of daily orders for December. Most likely total ${FC.p50}.`}, box);
+    mk('rect', {x: x(23) - (W - m.l - m.r) / 62, y: m.t - 14, width: x(30) - x(23) + (W - m.l - m.r) / 31, height: H - m.b - m.t + 14, fill: GOLD, opacity: .13, rx: 6}, svg);
+    mk('text', {x: x(23) - 4, y: m.t - 3}, svg, 'Christmas → New Year');
+    for (let v = 0; v <= top; v += 5) { mk('line', {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v ? GRID : '#BFB59F'}, svg); mk('text', {x: m.l - 8, y: y(v), dy: '.35em', 'text-anchor': 'end'}, svg, v); }
+    const band = FC.days.map((d, i) => `${i ? 'L' : 'M'}${x(i)},${y(d.p90)}`).join('') + FC.days.slice().reverse().map((d, j) => `L${x(30 - j)},${y(d.p10)}`).join('') + 'Z';
+    mk('path', {class: 'fade', d: band, fill: '#E3D3B0', opacity: .85}, svg);
+    mk('path', {class: 'draw', pathLength: 1, d: FC.days.map((d, i) => `${i ? 'L' : 'M'}${x(i)},${y(d.mean)}`).join(''), fill: 'none', stroke: '#221302', 'stroke-width': 2.2, 'stroke-linejoin': 'round'}, svg);
+    [0, 4, 9, 14, 19, 24, 30].forEach(i => mk('text', {x: x(i), y: H - 6, 'text-anchor': 'middle'}, svg, i ? String(i + 1) : '1 Dec'));
+    const dot = mk('circle', {r: 5, fill: GOLD, stroke: '#FBF9F4', 'stroke-width': 2, opacity: 0}, svg);
+    const hit = mk('rect', {class: 'hit', x: m.l, y: 0, width: W - m.l - m.r, height: H, fill: 'transparent'}, svg);
+    hit.addEventListener('pointermove', ev => { const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(30, Math.floor((ev.clientX - r.left - m.l) / (W - m.l - m.r) * 31))), d = FC.days[i];
+      dot.setAttribute('cx', x(i)); dot.setAttribute('cy', y(d.mean)); dot.setAttribute('opacity', 1);
+      tip.show(ev, [dayName(DEC[i].date), `Expected: ${d.mean.toFixed(1)} orders`, `Likely range: ${d.p10}–${d.p90}`]); });
+    hit.addEventListener('pointerleave', () => { tip.hide(); dot.setAttribute('opacity', 0); });
+  }
+
+  function fcDist() {
+    const box = $('fcDist'); box.replaceChildren();
+    const lo = Math.floor(FC.totals[0] / 10) * 10, hi = Math.ceil((FC.totals[S - 1] + 1) / 10) * 10, bins = [];
+    for (let b = lo; b < hi; b += 10) bins.push({b, c: 0}); FC.totals.forEach(t => bins[Math.floor((t - lo) / 10)].c++);
+    const W = Math.max(280, box.clientWidth), H = 230, m = {t: 24, r: 8, b: 30, l: 8};
+    const step = (W - m.l - m.r) / bins.length, top = Math.max(...bins.map(b => b.c));
+    const y = v => H - m.b - v / top * (H - m.b - m.t), xv = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r);
+    const svg = mk('svg', {width: W, height: H, role: 'img', 'aria-label': `Histogram of 5,000 simulated December totals. ${pct(FC.beatN)} beat November.`}, box);
+    mk('line', {x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: '#BFB59F'}, svg);
+    bins.forEach((b, i) => { const x = m.l + i * step + 1, w = Math.max(1, step - 2);
+      if (b.c) mk('rect', {class: 'gy', style: `animation-delay:${i * 30}ms`, x, y: y(b.c), width: w, height: y(0) - y(b.c), rx: Math.min(3, w / 2), fill: b.b >= n ? GOLD : '#9A7F55'}, svg);
+      const h = mk('rect', {class: 'hit', x: m.l + i * step, y: 0, width: step, height: H, fill: 'transparent'}, svg);
+      hover(h, [`${b.b}–${b.b + 9} orders`, `${(b.c / S * 100).toFixed(1)}% of simulations`]); });
+    if (n >= lo && n <= hi) { mk('line', {x1: xv(n), x2: xv(n), y1: m.t - 10, y2: y(0), stroke: '#221302', 'stroke-dasharray': '4 3', 'stroke-width': 1.5}, svg);
+      mk('text', {class: 'v', x: xv(n) + 5, y: m.t - 2}, svg, `November: ${n}`); }
+    const ticks = bins.filter((b, i) => i % Math.max(1, Math.ceil(bins.length / 6)) === 0);
+    ticks.forEach(b => mk('text', {x: m.l + bins.indexOf(b) * step, y: H - 10}, svg, b.b));
+  }
+
+  function fcCum() {
+    const box = $('fcCum'); box.replaceChildren();
+    const W = Math.max(280, box.clientWidth), H = 230, m = {t: 16, r: 44, b: 26, l: 34};
+    let run = 0; const nov = daily.map(r => (run += r.orders));
+    const top = Math.ceil(Math.max(FC.cum[30].p90, n) / 50) * 50;
+    const x = i => m.l + i / 30 * (W - m.l - m.r), y = v => H - m.b - v / top * (H - m.b - m.t);
+    const svg = mk('svg', {width: W, height: H, role: 'img', 'aria-label': `Running total: November ended at ${n}; December most likely ends at ${FC.cum[30].p50}.`}, box);
+    for (let v = 0; v <= top; v += 50) { mk('line', {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v ? GRID : '#BFB59F'}, svg); mk('text', {x: m.l - 8, y: y(v), dy: '.35em', 'text-anchor': 'end'}, svg, v); }
+    const band = FC.cum.map((d, i) => `${i ? 'L' : 'M'}${x(i)},${y(d.p90)}`).join('') + FC.cum.slice().reverse().map((d, j) => `L${x(30 - j)},${y(d.p10)}`).join('') + 'Z';
+    mk('path', {class: 'fade', d: band, fill: '#E3D3B0', opacity: .7}, svg);
+    mk('path', {class: 'draw', pathLength: 1, d: nov.map((v, i) => `${i ? 'L' : 'M'}${x(i)},${y(v)}`).join(''), fill: 'none', stroke: '#9A7F55', 'stroke-width': 2, 'stroke-dasharray': '0'}, svg);
+    mk('path', {class: 'draw', pathLength: 1, d: FC.cum.map((d, i) => `${i ? 'L' : 'M'}${x(i)},${y(d.p50)}`).join(''), fill: 'none', stroke: '#221302', 'stroke-width': 2.4}, svg);
+    mk('text', {class: 'v', x: x(30) + 6, y: y(FC.cum[30].p50), dy: '.35em'}, svg, FC.cum[30].p50);
+    mk('text', {x: x(30) + 6, y: y(n) + (Math.abs(y(n) - y(FC.cum[30].p50)) < 14 ? 14 : 0), dy: '.35em'}, svg, n);
+    [0, 9, 19, 29].forEach(i => mk('text', {x: x(i), y: H - 6, 'text-anchor': 'middle'}, svg, String(i + 1)));
+    const hit = mk('rect', {class: 'hit', x: m.l, y: 0, width: W - m.l - m.r, height: H, fill: 'transparent'}, svg);
+    hit.addEventListener('pointermove', ev => { const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(29, Math.round((ev.clientX - r.left - m.l) / (W - m.l - m.r) * 30)));
+      tip.show(ev, [`By day ${i + 1}`, `November actual: ${nov[i]}`, `December likely: ${FC.cum[i].p50} (${FC.cum[i].p10}–${FC.cum[i].p90})`]); });
+    hit.addEventListener('pointerleave', () => tip.hide());
+  }
+
+  const al = $('assumeList');
+  [`Starting pace: ${muPost.toFixed(1)} orders a day, the post-Diwali average (12–30 Nov) at an average price of ${inr(pRef)}.`,
+   `Weekday pattern from November (Sundays and Mondays strong, Tuesdays weak), softened by half because each weekday has only 3–4 days of data.`,
+   `Price effect from the price–demand curve above (sensitivity ${elast.toFixed(1)}), kept within sensible limits.`,
+   `Day-to-day randomness follows the probability model fitted to November's normal days (a "negative binomial" model, which allows for busier and quieter days than pure chance).`,
+   `The Christmas–New Year boost and the all-month lift are your assumptions: there is no December history yet. November's festival week ran at ${festLift.toFixed(1)}× a normal day, which is a sensible upper limit.`,
+   `Not included: stock running out, Blinkit search ranking changes, competitor offers. Sales are what customers pay, not Blinkit's payout to you.`]
+    .forEach(t => el('li', null, t, al));
+
+  const inP = $('inPrice'), inB = $('inBoost'), inL = $('inLift');
+  function syncInputs() { inP.value = state.price; inB.value = state.boost; inL.value = state.lift; $('vPrice').textContent = inr(state.price); $('vBoost').textContent = '+' + state.boost + '%'; $('vLift').textContent = '+' + state.lift + '%';
+    document.querySelectorAll('#presets button').forEach(b => b.classList.toggle('on', b.dataset.p === state.preset)); }
+  function runForecast(flash) { simulate(); fcTiles(flash); fcDaily(); fcDist(); fcCum(); }
+  let fto;
+  const onInput = () => { state.price = +inP.value; state.boost = +inB.value; state.lift = +inL.value; state.preset = Object.keys(PRESETS).find(k => PRESETS[k].price === state.price && PRESETS[k].boost === state.boost && PRESETS[k].lift === state.lift) || '';
+    syncInputs(); clearTimeout(fto); fto = setTimeout(() => runForecast(true), 60); };
+  [inP, inB, inL].forEach(i => i.addEventListener('input', onInput));
+  document.querySelectorAll('#presets button').forEach(b => b.addEventListener('click', () => { Object.assign(state, PRESETS[b.dataset.p], {preset: b.dataset.p}); syncInputs(); runForecast(true); }));
+  syncInputs(); simulate(); fcTiles(false);
+
   function drawAll() {
+    histChart(); elasticChart(); fcDaily(); fcDist(); fcCum();
     dailyChart(); cumChart(); calendar(); tileMap(); cityWeek();
     donut('periodPie', 'periodLeg', [
       {name: 'Before (1–4 Nov)', v: pre, color: '#B9A684', extra: [(pre / 4).toFixed(1) + ' a day']},
@@ -500,7 +808,13 @@ const D = {"n":144,"gross":255106,"tax":3715.24,"mrp":2489,"ncr":49,"fest":57,"p
       color: r => r.price <= 1649 ? GOLD : BAR, tip: r => [inr(r.price), `${r.orders} orders over ${r.days} days`, `${r.per_day.toFixed(1)} orders a day`, `${inr(r.sales_per_day)} sales a day`]});
   }
   drawAll();
-  setTimeout(() => document.body.classList.remove('anim'), 2500);
+  const io = ('IntersectionObserver' in window && !reduce) ? new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; const t = e.target; io.unobserve(t); t.classList.add('in');
+    t.querySelectorAll('[data-count]').forEach(nd => nd._count && nd._count());
+    setTimeout(() => t.classList.add('done'), 3200);
+  }), {threshold: 0.08, rootMargin: '0px 0px -8% 0px'}) : null;
+  if (io) document.body.classList.add('js');
+  document.querySelectorAll('.hero, .sec').forEach(sec => io ? io.observe(sec) : sec.classList.add('in', 'done'));
   let to, lastW = window.innerWidth; window.addEventListener('resize', () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(to); to = setTimeout(drawAll, 150); });
 })();
 </script>
